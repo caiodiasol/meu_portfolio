@@ -66,10 +66,9 @@ export function Experience() {
             >
               {m.experienceItems.map((exp, index) => (
                 <motion.div key={index} className="group relative" variants={itemVariants} whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-                  <div className="absolute left-3 top-6 hidden lg:block z-20 cursor-pointer">
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-14 w-3 bg-card pointer-events-none" aria-hidden="true" />
-                    <div className="relative w-10 h-10 rounded-lg bg-card border-2 border-primary/50 flex items-center justify-center shadow-lg shadow-primary/20 ring-[3px] ring-card group-hover:scale-110 group-hover:border-primary group-hover:shadow-primary/30 transition-all duration-300">
-                      <Code2 className="w-4 h-4 text-primary" />
+                  <div className="absolute left-3 top-6 hidden lg:block z-20">
+                    <div className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary/55 bg-card shadow-[0_0_18px_2px_rgb(167_139_250/0.22)] transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_22px_4px_rgb(167_139_250/0.35)]">
+                      <Code2 className="h-4 w-4 text-primary" />
                     </div>
                   </div>
 
@@ -78,8 +77,8 @@ export function Experience() {
                       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4 sm:mb-6">
                         <div className="space-y-2">
                           <div className="flex items-center gap-3">
-                            <div className="lg:hidden w-9 h-9 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center flex-shrink-0">
-                              <Code2 className="w-4 h-4 text-primary" />
+                            <div className="lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-primary/10">
+                              <Code2 className="h-4 w-4 text-primary" />
                             </div>
                             <div className="flex items-center gap-2 text-xs sm:text-sm text-primary font-mono">
                               <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />

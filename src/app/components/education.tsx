@@ -35,18 +35,17 @@ function EducationCard({
 }) {
   return (
     <motion.div variants={itemVariants} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="relative group">
-      <div className="absolute left-3 top-6 hidden md:block z-20 cursor-pointer">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-14 w-3 bg-background pointer-events-none" aria-hidden="true" />
-        <div className="relative w-10 h-10 rounded-lg bg-card border-2 border-primary/50 flex items-center justify-center shadow-lg shadow-primary/20 ring-[3px] ring-background group-hover:scale-110 group-hover:border-primary group-hover:shadow-primary/30 transition-all duration-300">
-          <Icon className="w-4 h-4 text-primary" />
+      <div className="absolute left-3 top-6 hidden md:block z-20">
+        <div className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary/55 bg-card shadow-[0_0_18px_2px_rgb(167_139_250/0.22)] transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_22px_4px_rgb(167_139_250/0.35)]">
+          <Icon className="h-4 w-4 text-primary" />
         </div>
       </div>
 
       <div className="md:ml-20">
         <div className="relative flex flex-col md:flex-row items-start gap-6 p-6 rounded-xl bg-card/80 backdrop-blur-sm border-2 border-border group-hover:border-primary hover:border-primary transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/20 hover:shadow-lg hover:shadow-primary/20 overflow-hidden">
           <div className="flex-shrink-0 md:hidden">
-            <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center">
-              <Icon className="w-4 h-4 text-primary" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/35 bg-primary/10">
+              <Icon className="h-4 w-4 text-primary" />
             </div>
           </div>
 

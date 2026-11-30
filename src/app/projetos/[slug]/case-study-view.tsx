@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink, Github } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -35,11 +36,14 @@ export function CaseStudyView({ slug }: { slug: string }) {
       </Link>
 
       <div className="overflow-hidden rounded-2xl border-2 border-border bg-card/80 mb-8">
-        <div className="relative h-48 sm:h-64 md:h-72 bg-muted/20 flex items-center justify-center p-4">
-          <img
+        <div className="relative h-48 sm:h-64 md:h-72 bg-muted/20">
+          <Image
             src={study.image}
             alt={content.title}
-            className="h-full w-full object-contain"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 896px"
+            className="object-contain p-4"
           />
         </div>
       </div>

@@ -6,9 +6,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  images: {
-    unoptimized: true,
-  },
   // OneDrive/synced folders often break native file watchers; polling avoids hung "Starting..."
   webpack: (config, { dev }) => {
     if (dev) {

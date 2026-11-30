@@ -1,6 +1,7 @@
 "use client"
 
 import { Suspense, useEffect, useMemo } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
@@ -65,11 +66,13 @@ function ProjectCard({
       className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border-2 border-border bg-card/80 backdrop-blur-sm hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       whileHover={{ y: -2 }}
     >
-      <div className="relative h-40 sm:h-44 bg-muted/20 flex items-center justify-center p-3">
-        <img
-          src={project.image || "/placeholder.svg"}
+      <div className="relative h-40 sm:h-44 bg-muted/20">
+        <Image
+          src={project.image}
           alt={project.title}
-          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
         />
         {project.featured && (
           <span className="highlight-badge animate-featured-badge absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold font-mono uppercase tracking-wider">
