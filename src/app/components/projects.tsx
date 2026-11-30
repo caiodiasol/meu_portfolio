@@ -72,10 +72,10 @@ function ProjectCard({
           className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
         />
         {project.featured && (
-          <span className="animate-featured-badge absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-primary/70 bg-primary/95 px-3 py-1 text-[10px] font-semibold font-mono uppercase tracking-wider text-primary-foreground backdrop-blur-sm">
+          <span className="highlight-badge animate-featured-badge absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold font-mono uppercase tracking-wider">
             <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-foreground/80 opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-foreground" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_1px_rgb(255_255_255/0.45)]" />
             </span>
             {labels.featuredLabel}
           </span>
@@ -108,7 +108,7 @@ function ProjectCard({
           {caseHref && (
             <Button
               size="sm"
-              className="animate-cta-soft-pulse h-8 text-[10px] sm:text-xs bg-primary text-primary-foreground shadow-none hover:bg-accent hover:[animation-play-state:paused]"
+              className="highlight-cta animate-cta-soft-pulse h-8 text-[10px] sm:text-xs shadow-none hover:[animation-play-state:paused]"
               asChild
             >
               <Link
@@ -145,7 +145,7 @@ function ProjectCard({
               className={`h-8 text-[10px] sm:text-xs ${
                 caseHref
                   ? "border-primary text-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
-                  : "animate-cta-soft-pulse bg-primary text-primary-foreground shadow-none hover:bg-accent hover:[animation-play-state:paused]"
+                  : "highlight-cta animate-cta-soft-pulse shadow-none hover:[animation-play-state:paused]"
               }`}
               asChild
             >
@@ -303,15 +303,15 @@ function ProjectsContent() {
           </AnimatePresence>
 
           {filteredProjects.length > PAGE_SIZE && (
-            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2">
+            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
                 aria-label={m.projects.pagination.prev}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary/40 bg-card/80 text-foreground shadow-sm backdrop-blur-sm transition-all hover:border-primary hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-35"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-5 w-5" />
               </button>
 
               {Array.from({ length: totalPages }, (_, index) => {
@@ -324,10 +324,10 @@ function ProjectsContent() {
                     onClick={() => handlePageChange(page)}
                     aria-label={`${m.projects.pagination.page} ${page}`}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full border-2 px-2.5 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full border-2 px-3 text-sm font-semibold transition-all ${
                       isActive
-                        ? "border-primary bg-primary/15 text-primary"
-                        : "border-border text-muted-foreground hover:border-primary/50 hover:text-primary"
+                        ? "highlight-cta border-primary shadow-[0_0_16px_2px_rgb(167_139_250/0.35)]"
+                        : "border-primary/40 bg-card/80 text-foreground shadow-sm backdrop-blur-sm hover:border-primary hover:bg-primary/15 hover:text-primary"
                     }`}
                   >
                     {page}
@@ -340,9 +340,9 @@ function ProjectsContent() {
                 onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
                 aria-label={m.projects.pagination.next}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary/40 bg-card/80 text-foreground shadow-sm backdrop-blur-sm transition-all hover:border-primary hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-35"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-5 w-5" />
               </button>
             </div>
           )}

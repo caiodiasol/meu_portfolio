@@ -67,7 +67,7 @@ function EducationCard({
                   href={data.certificate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="animate-cta-soft-pulse inline-flex items-center gap-1.5 text-xs font-medium text-primary-foreground bg-primary border border-primary/70 hover:bg-accent hover:[animation-play-state:paused] px-2.5 py-1 rounded-full transition-colors shadow-none"
+                  className="highlight-cta animate-cta-soft-pulse inline-flex items-center gap-1.5 text-xs font-medium border hover:[animation-play-state:paused] px-2.5 py-1 rounded-full transition-[filter] shadow-none"
                 >
                   <FileText className="w-3 h-3 shrink-0" />
                   {viewCertificateLabel}

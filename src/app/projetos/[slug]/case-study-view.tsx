@@ -59,7 +59,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
           {study.live && (
             <Button
               size="sm"
-              className="animate-cta-soft-pulse bg-primary text-primary-foreground shadow-none hover:bg-accent hover:[animation-play-state:paused]"
+              className="highlight-cta animate-cta-soft-pulse shadow-none hover:[animation-play-state:paused]"
               asChild
             >
               <a href={study.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5">
