@@ -26,8 +26,8 @@ export function Hero() {
     <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 xl:px-12 pt-24 sm:pt-20">
       <div className="container mx-auto max-w-7xl">
         <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto] lg:gap-x-16 lg:gap-y-8 xl:gap-x-20">
-          <div className={`order-1 lg:col-start-1 lg:row-start-1 ${mounted ? "animate-fade-in-up" : "opacity-0"}`}>
-            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
+          <div className={`order-1 flex w-full justify-center lg:col-start-1 lg:row-start-1 ${mounted ? "animate-fade-in-up" : "opacity-0"}`}>
+            <div className="flex flex-col items-center gap-5 text-center">
               <button
                 type="button"
                 onClick={() => scrollToSection("about")}
@@ -45,26 +45,24 @@ export function Hero() {
                   />
                 </span>
               </button>
-              <div className="flex flex-col items-center sm:items-start">
+              <div className="flex flex-col items-center gap-2">
                 <button
                   type="button"
                   onClick={() => scrollToSection("about")}
                   aria-label={m.hero.goToAbout}
-                  className="block text-center sm:text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                  className="block text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
                 >
-                  <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-balance">Caio Dias</h1>
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-balance">Caio Dias</h1>
                 </button>
-                <div className="flex w-fit flex-col items-center">
-                  <h2 className="text-lg sm:text-xl lg:text-2xl text-primary font-medium">{m.hero.role}</h2>
-                  <div className="mt-3 flex justify-center">
-                    <span className="highlight-badge animate-featured-badge inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs sm:text-sm font-semibold">
-                      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 opacity-60" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_1px_rgb(255_255_255/0.45)]" />
-                      </span>
-                      {m.hero.availability}
+                <h2 className="text-lg sm:text-xl lg:text-2xl text-primary font-medium">{m.hero.role}</h2>
+                <div className="mt-2 flex justify-center">
+                  <span className="highlight-badge animate-featured-badge inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs sm:text-sm font-semibold">
+                    <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 opacity-60" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_1px_rgb(255_255_255/0.45)]" />
                     </span>
-                  </div>
+                    {m.hero.availability}
+                  </span>
                 </div>
               </div>
             </div>

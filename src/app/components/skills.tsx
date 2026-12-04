@@ -164,7 +164,12 @@ const complementaryIcons: SkillIcon[][] = [
 
 const statIcons: LucideIcon[] = [Code, Zap, Database, Smartphone]
 
+// Palavra única muito longa (ex.: "Componentização") usa fonte menor para caber no badge.
+const LONG_WORD_LENGTH = 15
+
 function SkillChip({ label, icon: Icon, style }: { label: string; icon: SkillIcon; style: CardStyle }) {
+  const isLongWord = !label.includes(" ") && label.length >= LONG_WORD_LENGTH
+
   return (
     <div
       className={`group/chip flex min-w-0 items-center gap-2 rounded-xl border border-border/50 bg-muted/30 p-1.5 pr-2.5 transition-all duration-200 ${style.chipHover}`}
@@ -174,7 +179,13 @@ function SkillChip({ label, icon: Icon, style }: { label: string; icon: SkillIco
       >
         <Icon className="h-3.5 w-3.5" aria-hidden />
       </span>
-      <span className="min-w-0 text-xs leading-tight text-foreground/85 sm:text-sm">{label}</span>
+      <span
+        className={`min-w-0 leading-tight text-foreground/85 ${
+          isLongWord ? "text-[10px] sm:text-[11px]" : "text-xs sm:text-sm"
+        }`}
+      >
+        {label}
+      </span>
     </div>
   )
 }
