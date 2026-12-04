@@ -3,7 +3,7 @@
 import { Github, Linkedin, Mail } from "lucide-react"
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useLanguage } from "@/lib/i18n/language-provider"
-import { siteConfig } from "@/lib/site"
+import { siteConfig, getWhatsappUrl } from "@/lib/site"
 
 export function Footer() {
   const { messages: m } = useLanguage()
@@ -13,7 +13,7 @@ export function Footer() {
     { href: siteConfig.github, label: m.hero.githubAria, icon: Github, external: true },
     { href: siteConfig.linkedin, label: m.hero.linkedinAria, icon: Linkedin, external: true },
     { href: `mailto:${siteConfig.email}`, label: m.hero.emailAria, icon: Mail, external: false },
-    { href: siteConfig.whatsappUrl, label: m.hero.whatsappAria, icon: WhatsAppIcon, external: true },
+    { href: getWhatsappUrl(m.hero.whatsappMessage), label: m.hero.whatsappAria, icon: WhatsAppIcon, external: true },
   ]
 
   return (

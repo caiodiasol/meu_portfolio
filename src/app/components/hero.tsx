@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Github, Linkedin, Mail, ExternalLink } from "lucide-react"
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useLanguage } from "@/lib/i18n/language-provider"
-import { siteConfig } from "@/lib/site"
+import { siteConfig, getWhatsappUrl } from "@/lib/site"
 
 export function Hero() {
   const { messages: m } = useLanguage()
@@ -98,7 +98,7 @@ export function Hero() {
                 className="w-full sm:w-auto border-primary text-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <a
-                  href={siteConfig.whatsappUrl}
+                  href={getWhatsappUrl(m.hero.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={m.hero.whatsappAria}

@@ -28,6 +28,11 @@ export const siteConfig = {
   localeAlternate: "en_US",
 } as const
 
+export function getWhatsappUrl(message?: string) {
+  if (!message) return siteConfig.whatsappUrl
+  return `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`
+}
+
 export function getSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")

@@ -8,7 +8,7 @@ import { ArrowUpRight, Mail, MapPin, CheckCircle, Loader2, AlertCircle } from "l
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n/language-provider"
-import { siteConfig } from "@/lib/site"
+import { siteConfig, getWhatsappUrl } from "@/lib/site"
 
 export function Contact() {
   const { messages: m } = useLanguage()
@@ -150,7 +150,7 @@ export function Contact() {
 
                     <motion.div variants={itemVariants}>
                       <a
-                        href={siteConfig.whatsappUrl}
+                        href={getWhatsappUrl(m.hero.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
                         title={m.contact.whatsappTitle}

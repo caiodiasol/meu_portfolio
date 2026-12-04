@@ -77,6 +77,7 @@ export type Messages = {
     linkedinAria: string
     emailAria: string
     whatsappAria: string
+    whatsappMessage: string
     codePassion: string
   }
   about: {

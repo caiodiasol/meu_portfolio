@@ -125,6 +125,8 @@ export const messagesPt: Messages = {
     linkedinAria: "Meu Perfil no LinkedIn",
     emailAria: "Enviar um e-mail para mim",
     whatsappAria: "Conversar no WhatsApp",
+    whatsappMessage:
+      "Olá, Caio! Estava navegando no seu portfólio e gostei muito do seu trabalho. Gostaria de conversar sobre um projeto (site, sistema ou aplicação) e solicitar um orçamento. Podemos conversar?",
     codePassion: "Implementar soluções centradas na experiência do usuário",
   },
   about: {

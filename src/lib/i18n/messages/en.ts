@@ -125,6 +125,8 @@ export const messagesEn: Messages = {
     linkedinAria: "My LinkedIn profile",
     emailAria: "Send me an email",
     whatsappAria: "Chat on WhatsApp",
+    whatsappMessage:
+      "Hi Caio! I was browsing your portfolio and really liked your work. I'd like to talk about a project (website, system or app) and request a quote. Can we chat?",
     codePassion: "Building user-centered solutions",
   },
   about: {
