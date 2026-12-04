@@ -1,28 +1,198 @@
 "use client"
 
 import { motion, Variants } from "framer-motion"
-import { Globe, Server, Wrench, Users, Award, BookOpen } from "lucide-react"
-import { Code, Zap, Database, Smartphone } from "lucide-react"
+import {
+  Award,
+  Boxes,
+  BookOpen,
+  Box,
+  Clock,
+  Code,
+  Code2,
+  Database,
+  Glasses,
+  Globe,
+  Handshake,
+  Kanban,
+  MessageCircle,
+  MonitorSmartphone,
+  Puzzle,
+  Repeat,
+  Server,
+  Shuffle,
+  Smartphone,
+  Sparkles,
+  Users,
+  Webhook,
+  Workflow,
+  Wrench,
+  Zap,
+  BarChart3,
+  RefreshCw,
+  type LucideIcon,
+} from "lucide-react"
+import type { IconType } from "react-icons"
+import {
+  SiDbeaver,
+  SiDjango,
+  SiDocker,
+  SiFigma,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiJira,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiNotion,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si"
+import { VscVscode } from "react-icons/vsc"
 import { useLanguage } from "@/lib/i18n/language-provider"
 
-const categoryStyles = [
-  { icon: <Globe className="w-6 h-6" />, color: "text-blue-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-blue-500/30 dark:border-blue-400/20", iconBg: "bg-blue-500/20" },
-  { icon: <Server className="w-6 h-6" />, color: "text-green-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-green-500/30 dark:border-green-400/20", iconBg: "bg-green-500/20" },
-  { icon: <Wrench className="w-6 h-6" />, color: "text-purple-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-purple-500/30 dark:border-purple-400/20", iconBg: "bg-purple-500/20" },
+type SkillIcon = IconType | LucideIcon
+
+type CardStyle = {
+  icon: SkillIcon
+  color: string
+  borderColor: string
+  borderHover: string
+  iconBg: string
+  accentLine: string
+  glow: string
+  hoverShadow: string
+  chipHover: string
+  chipIcon: string
+}
+
+const categoryStyles: CardStyle[] = [
+  {
+    icon: Globe,
+    color: "text-blue-400",
+    borderColor: "border-blue-500/30 dark:border-blue-400/20",
+    borderHover: "hover:border-blue-400/60",
+    iconBg: "bg-blue-500/15 ring-1 ring-inset ring-blue-400/25",
+    accentLine: "via-blue-400/70",
+    glow: "bg-blue-500/25",
+    hoverShadow: "hover:shadow-blue-500/15",
+    chipHover: "hover:border-blue-400/40 hover:bg-blue-500/10",
+    chipIcon: "border-blue-400/20 bg-blue-500/10 text-blue-400",
+  },
+  {
+    icon: Server,
+    color: "text-green-400",
+    borderColor: "border-green-500/30 dark:border-green-400/20",
+    borderHover: "hover:border-green-400/60",
+    iconBg: "bg-green-500/15 ring-1 ring-inset ring-green-400/25",
+    accentLine: "via-green-400/70",
+    glow: "bg-green-500/25",
+    hoverShadow: "hover:shadow-green-500/15",
+    chipHover: "hover:border-green-400/40 hover:bg-green-500/10",
+    chipIcon: "border-green-400/20 bg-green-500/10 text-green-400",
+  },
+  {
+    icon: Wrench,
+    color: "text-purple-400",
+    borderColor: "border-purple-500/30 dark:border-purple-400/20",
+    borderHover: "hover:border-purple-400/60",
+    iconBg: "bg-purple-500/15 ring-1 ring-inset ring-purple-400/25",
+    accentLine: "via-purple-400/70",
+    glow: "bg-purple-500/25",
+    hoverShadow: "hover:shadow-purple-500/15",
+    chipHover: "hover:border-purple-400/40 hover:bg-purple-500/10",
+    chipIcon: "border-purple-400/20 bg-purple-500/10 text-purple-400",
+  },
 ]
 
-const complementaryStyles = [
-  { icon: <Users className="w-5 h-5" />, color: "text-orange-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-orange-500/30 dark:border-orange-400/20", iconBg: "bg-orange-500/20" },
-  { icon: <Award className="w-5 h-5" />, color: "text-cyan-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-cyan-500/30 dark:border-cyan-400/20", iconBg: "bg-cyan-500/20" },
-  { icon: <BookOpen className="w-5 h-5" />, color: "text-pink-400", bgColor: "bg-card/80 dark:bg-card/80", borderColor: "border-pink-500/30 dark:border-pink-400/20", iconBg: "bg-pink-500/20" },
+const complementaryStyles: CardStyle[] = [
+  {
+    icon: Users,
+    color: "text-orange-400",
+    borderColor: "border-orange-500/30 dark:border-orange-400/20",
+    borderHover: "hover:border-orange-400/60",
+    iconBg: "bg-orange-500/15 ring-1 ring-inset ring-orange-400/25",
+    accentLine: "via-orange-400/70",
+    glow: "bg-orange-500/25",
+    hoverShadow: "hover:shadow-orange-500/15",
+    chipHover: "hover:border-orange-400/40 hover:bg-orange-500/10",
+    chipIcon: "border-orange-400/20 bg-orange-500/10 text-orange-400",
+  },
+  {
+    icon: Award,
+    color: "text-cyan-400",
+    borderColor: "border-cyan-500/30 dark:border-cyan-400/20",
+    borderHover: "hover:border-cyan-400/60",
+    iconBg: "bg-cyan-500/15 ring-1 ring-inset ring-cyan-400/25",
+    accentLine: "via-cyan-400/70",
+    glow: "bg-cyan-500/25",
+    hoverShadow: "hover:shadow-cyan-500/15",
+    chipHover: "hover:border-cyan-400/40 hover:bg-cyan-500/10",
+    chipIcon: "border-cyan-400/20 bg-cyan-500/10 text-cyan-400",
+  },
+  {
+    icon: BookOpen,
+    color: "text-pink-400",
+    borderColor: "border-pink-500/30 dark:border-pink-400/20",
+    borderHover: "hover:border-pink-400/60",
+    iconBg: "bg-pink-500/15 ring-1 ring-inset ring-pink-400/25",
+    accentLine: "via-pink-400/70",
+    glow: "bg-pink-500/25",
+    hoverShadow: "hover:shadow-pink-500/15",
+    chipHover: "hover:border-pink-400/40 hover:bg-pink-500/10",
+    chipIcon: "border-pink-400/20 bg-pink-500/10 text-pink-400",
+  },
 ]
 
-const statIcons = [
-  <Code className="w-4 h-4 sm:w-5 sm:h-5" key="code" />,
-  <Zap className="w-4 h-4 sm:w-5 sm:h-5" key="zap" />,
-  <Database className="w-4 h-4 sm:w-5 sm:h-5" key="db" />,
-  <Smartphone className="w-4 h-4 sm:w-5 sm:h-5" key="phone" />,
+// Os ícones seguem a mesma ordem das listas em PT e EN, então funcionam nos dois idiomas.
+const categoryIcons: SkillIcon[][] = [
+  [SiReact, SiNextdotjs, SiTypescript, SiHtml5, SiTailwindcss, SiJavascript, MonitorSmartphone, Boxes],
+  [SiNodedotjs, SiPython, SiFirebase, SiDocker, SiPostgresql, SiDjango, Webhook, Workflow],
+  [SiGithub, SiPostman, BarChart3, VscVscode, SiFigma, SiNotion, SiJira, SiDbeaver],
 ]
+
+const complementaryIcons: SkillIcon[][] = [
+  [Repeat, Kanban, SiGit, Sparkles, RefreshCw],
+  [Code2, Box, Database, Handshake, Glasses],
+  [MessageCircle, Puzzle, Users, Clock, Shuffle],
+]
+
+const statIcons: LucideIcon[] = [Code, Zap, Database, Smartphone]
+
+function SkillChip({ label, icon: Icon, style }: { label: string; icon: SkillIcon; style: CardStyle }) {
+  return (
+    <div
+      className={`group/chip flex min-w-0 items-center gap-2 rounded-xl border border-border/50 bg-muted/30 p-1.5 pr-2.5 transition-all duration-200 ${style.chipHover}`}
+    >
+      <span
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-transform duration-200 group-hover/chip:scale-110 ${style.chipIcon}`}
+      >
+        <Icon className="h-3.5 w-3.5" aria-hidden />
+      </span>
+      <span className="min-w-0 text-xs leading-tight text-foreground/85 sm:text-sm">{label}</span>
+    </div>
+  )
+}
+
+function CardDecoration({ style }: { style: CardStyle }) {
+  return (
+    <>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent ${style.accentLine} to-transparent`}
+      />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -right-12 -top-12 -z-10 h-32 w-32 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${style.glow}`}
+      />
+    </>
+  )
+}
 
 export function Skills() {
   const { messages: m } = useLanguage()
@@ -70,26 +240,30 @@ export function Skills() {
           >
             {m.skillCategories.map((category, index) => {
               const style = categoryStyles[index]
+              const HeaderIcon = style.icon
               return (
                 <motion.div
                   key={index}
-                  className={`group relative overflow-hidden rounded-xl border-2 backdrop-blur-sm ${style.borderColor} ${style.bgColor} p-4 sm:p-6 lg:p-8 hover:shadow-xl transition-all duration-300 hover:border-opacity-100`}
+                  className={`group relative overflow-hidden rounded-xl border-2 bg-card/80 backdrop-blur-sm p-4 sm:p-6 hover:shadow-xl transition-all duration-300 ${style.borderColor} ${style.borderHover} ${style.hoverShadow}`}
                   variants={itemVariants}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 lg:mb-8">
-                    <div className={`p-2 sm:p-3 rounded-lg ${style.iconBg} ${style.color}`}>{style.icon}</div>
+                  <CardDecoration style={style} />
+                  <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                    <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl ${style.iconBg} ${style.color}`}>
+                      <HeaderIcon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
+                    </div>
                     <h3 className={`text-lg sm:text-xl font-semibold ${style.color}`}>{category.title}</h3>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <div className="grid grid-cols-2 gap-2">
                     {category.skills.map((skill, skillIndex) => (
-                      <div
+                      <SkillChip
                         key={skillIndex}
-                        className="bg-muted/60 rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm text-center text-foreground/80 hover:bg-muted transition-colors duration-200"
-                      >
-                        {skill}
-                      </div>
+                        label={skill}
+                        icon={categoryIcons[index]?.[skillIndex] ?? Sparkles}
+                        style={style}
+                      />
                     ))}
                   </div>
                 </motion.div>
@@ -113,26 +287,30 @@ export function Skills() {
           >
             {m.complementarySkills.map((category, index) => {
               const style = complementaryStyles[index]
+              const HeaderIcon = style.icon
               return (
                 <motion.div
                   key={index}
-                  className={`group relative overflow-hidden rounded-xl border-2 backdrop-blur-sm ${style.borderColor} ${style.bgColor} p-4 sm:p-6 hover:shadow-lg transition-all duration-300`}
+                  className={`group relative overflow-hidden rounded-xl border-2 bg-card/80 backdrop-blur-sm p-4 sm:p-6 hover:shadow-lg transition-all duration-300 ${style.borderColor} ${style.borderHover} ${style.hoverShadow}`}
                   variants={itemVariants}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-                    <div className={`p-1.5 sm:p-2 rounded-lg ${style.iconBg} ${style.color}`}>{style.icon}</div>
+                  <CardDecoration style={style} />
+                  <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                    <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${style.iconBg} ${style.color}`}>
+                      <HeaderIcon className="h-5 w-5" aria-hidden />
+                    </div>
                     <h4 className={`text-base sm:text-lg font-semibold ${style.color}`}>{category.title}</h4>
                   </div>
-                  <div className="space-y-1.5 sm:space-y-2">
+                  <div className="space-y-2">
                     {category.skills.map((skill, skillIndex) => (
-                      <div
+                      <SkillChip
                         key={skillIndex}
-                        className="bg-muted/60 rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm text-foreground/80 hover:bg-muted transition-colors duration-200"
-                      >
-                        {skill}
-                      </div>
+                        label={skill}
+                        icon={complementaryIcons[index]?.[skillIndex] ?? Sparkles}
+                        style={style}
+                      />
                     ))}
                   </div>
                 </motion.div>
@@ -147,19 +325,24 @@ export function Skills() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
           >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="text-center p-4 sm:p-6 bg-card/80 backdrop-blur-sm border-2 border-border rounded-xl hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
-                variants={itemVariants}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <div className="flex justify-center mb-1 sm:mb-2 text-primary">{stat.icon}</div>
-                <div className="text-xl sm:text-2xl font-bold text-foreground mb-0.5 sm:mb-1">{stat.value}</div>
-                <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
-              </motion.div>
-            ))}
+            {stats.map((stat, index) => {
+              const StatIcon = stat.icon
+              return (
+                <motion.div
+                  key={index}
+                  className="text-center p-4 sm:p-6 bg-card/80 backdrop-blur-sm border-2 border-border rounded-xl hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary sm:mb-3 sm:h-10 sm:w-10">
+                    <StatIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
+                  </div>
+                  <div className="text-xl sm:text-2xl font-bold text-gradient mb-0.5 sm:mb-1">{stat.value}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
+                </motion.div>
+              )
+            })}
           </motion.div>
         </motion.div>
       </div>
