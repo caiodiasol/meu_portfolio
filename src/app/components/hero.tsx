@@ -4,7 +4,8 @@ import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, ExternalLink, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, ExternalLink } from "lucide-react"
+import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useLanguage } from "@/lib/i18n/language-provider"
 import { siteConfig } from "@/lib/site"
 
@@ -101,7 +102,7 @@ export function Hero() {
                   aria-label={m.hero.whatsappAria}
                   className="inline-flex items-center justify-center gap-1.5"
                 >
-                  <Phone className="h-4 w-4 shrink-0" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   {m.hero.whatsapp}
                 </a>
               </Button>
@@ -113,7 +114,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={m.hero.githubAria}
-                className="inline-flex text-muted-foreground hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:scale-110 hover:text-primary"
               >
                 <Github className="h-6 w-6" />
               </a>
@@ -122,14 +123,14 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={m.hero.linkedinAria}
-                className="inline-flex text-muted-foreground hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:scale-110 hover:text-primary"
               >
                 <Linkedin className="h-6 w-6" />
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
                 aria-label={m.hero.emailAria}
-                className="inline-flex text-muted-foreground hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:scale-110 hover:text-primary"
               >
                 <Mail className="h-6 w-6" />
               </a>

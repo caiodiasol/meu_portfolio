@@ -1,6 +1,7 @@
 "use client"
 
-import { Github, Linkedin, Mail, Phone } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
+import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useLanguage } from "@/lib/i18n/language-provider"
 import { siteConfig } from "@/lib/site"
 
@@ -12,7 +13,7 @@ export function Footer() {
     { href: siteConfig.github, label: m.hero.githubAria, icon: Github, external: true },
     { href: siteConfig.linkedin, label: m.hero.linkedinAria, icon: Linkedin, external: true },
     { href: `mailto:${siteConfig.email}`, label: m.hero.emailAria, icon: Mail, external: false },
-    { href: siteConfig.whatsappUrl, label: m.hero.whatsappAria, icon: Phone, external: true },
+    { href: siteConfig.whatsappUrl, label: m.hero.whatsappAria, icon: WhatsAppIcon, external: true },
   ]
 
   return (

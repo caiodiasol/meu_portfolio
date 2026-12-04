@@ -4,7 +4,8 @@ import { motion, Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ArrowUpRight, Mail, MapPin, Phone, CheckCircle, Loader2, AlertCircle } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, CheckCircle, Loader2, AlertCircle } from "lucide-react"
+import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n/language-provider"
 import { siteConfig } from "@/lib/site"
@@ -156,7 +157,7 @@ export function Contact() {
                         className="group flex w-full items-center gap-4 rounded-xl border border-primary/20 bg-muted/20 p-4 transition-colors duration-300 hover:border-primary/60 hover:bg-primary/5 active:border-primary/60 active:bg-primary/10 focus-visible:outline-none focus-visible:border-primary focus-visible:bg-primary/5"
                       >
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
-                          <Phone className="h-5 w-5 text-primary" aria-hidden />
+                          <WhatsAppIcon className="h-5 w-5 text-primary" />
                         </span>
                         <span className="min-w-0 flex-1 text-left">
                           <span className="block text-sm sm:text-base font-medium">{m.contact.whatsapp}</span>
