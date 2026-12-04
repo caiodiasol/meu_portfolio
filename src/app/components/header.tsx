@@ -92,6 +92,7 @@ export function Header() {
   const router = useRouter()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState("about")
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const mobilePanelRef = useRef<HTMLDivElement>(null)
 
@@ -102,6 +103,33 @@ export function Header() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (pathname !== "/") return
+
+    const sectionIds = ["about", "education", "experience", "projects", "skills-section"]
+    const markerOffset = 140
+
+    const updateActiveSection = () => {
+      let current = sectionIds[0]
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id)
+        if (!section) continue
+        if (section.getBoundingClientRect().top <= markerOffset) current = id
+      }
+
+      setActiveSection(current)
+    }
+
+    updateActiveSection()
+    window.addEventListener("scroll", updateActiveSection, { passive: true })
+    window.addEventListener("resize", updateActiveSection)
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection)
+      window.removeEventListener("resize", updateActiveSection)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -181,17 +209,25 @@ export function Header() {
               <ThemeToggle />
             </div>
 
-            <div className="hidden lg:flex items-center space-x-6">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className="link-hover text-muted-foreground hover:text-primary text-base"
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => {
+                const isActive = pathname === "/" && activeSection === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    data-active={isActive || undefined}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "nav-link rounded-full px-3 py-1.5 text-base text-muted-foreground transition-colors duration-300 hover:scale-100 hover:bg-primary/10 hover:text-primary",
+                      isActive && "bg-primary/10 text-primary",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
 
             <div className="hidden lg:flex items-center gap-2">
@@ -254,17 +290,25 @@ export function Header() {
                   </button>
                 </div>
 
-                <div className="flex flex-col space-y-3">
-                  {navItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className="text-left text-muted-foreground hover:text-primary py-2 text-base"
-                    >
-                      {item.label}
-                    </button>
-                  ))}
+                <div className="flex flex-col gap-1">
+                  {navItems.map((item) => {
+                    const isActive = pathname === "/" && activeSection === item.id
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => scrollToSection(item.id)}
+                        data-active={isActive || undefined}
+                        aria-current={isActive ? "true" : undefined}
+                        className={cn(
+                          "rounded-full px-4 py-2.5 text-left text-base text-muted-foreground transition-colors duration-300 hover:scale-100 hover:bg-primary/10 hover:text-primary",
+                          isActive && "bg-primary/10 text-primary",
+                        )}
+                      >
+                        {item.label}
+                      </button>
+                    )
+                  })}
                 </div>
 
                 <div className="flex flex-col space-y-2 pt-4 border-t border-border">

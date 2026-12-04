@@ -32,35 +32,39 @@ export function Hero() {
                 type="button"
                 onClick={() => scrollToSection("about")}
                 aria-label={m.hero.goToAbout}
-                className="profile-avatar-btn size-24 sm:size-28 lg:size-32 shrink-0 overflow-hidden rounded-full border-2 border-primary bg-card p-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary"
+                className="profile-avatar-btn group size-24 shrink-0 rounded-full bg-card p-0 shadow-[0_0_0_3px_oklch(0.65_0.2_285),0_0_28px_4px_oklch(0.62_0.2_285/0.4)] transition-[scale,box-shadow] duration-300 hover:shadow-[0_0_0_3px_oklch(0.74_0.16_285),0_0_36px_8px_oklch(0.62_0.2_285/0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary sm:size-28 lg:size-32"
               >
-                <Image
-                  src="/perfil.jpg"
-                  alt={m.hero.profileAlt}
-                  width={128}
-                  height={128}
-                  priority
-                  className="size-full object-cover object-center"
-                />
+                <span className="block size-full overflow-hidden rounded-full">
+                  <Image
+                    src="/perfil.jpg"
+                    alt={m.hero.profileAlt}
+                    width={128}
+                    height={128}
+                    priority
+                    className="size-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
               </button>
-              <div>
+              <div className="flex flex-col items-center sm:items-start">
                 <button
                   type="button"
                   onClick={() => scrollToSection("about")}
                   aria-label={m.hero.goToAbout}
-                  className="block mx-auto sm:mx-0 text-center sm:text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                  className="block text-center sm:text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
                 >
                   <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-balance">Caio Dias</h1>
                 </button>
-                <h2 className="text-lg sm:text-xl lg:text-2xl text-primary font-medium">{m.hero.role}</h2>
-                <div className="mt-3 flex justify-center sm:justify-start">
-                  <span className="highlight-badge animate-featured-badge inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs sm:text-sm font-semibold">
-                    <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 opacity-60" />
-                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_1px_rgb(255_255_255/0.45)]" />
+                <div className="flex w-fit flex-col items-center">
+                  <h2 className="text-lg sm:text-xl lg:text-2xl text-primary font-medium">{m.hero.role}</h2>
+                  <div className="mt-3 flex justify-center">
+                    <span className="highlight-badge animate-featured-badge inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs sm:text-sm font-semibold">
+                      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden>
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 opacity-60" />
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_1px_rgb(255_255_255/0.45)]" />
+                      </span>
+                      {m.hero.availability}
                     </span>
-                    {m.hero.availability}
-                  </span>
+                  </div>
                 </div>
               </div>
             </div>

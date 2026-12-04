@@ -264,6 +264,31 @@ html.light .highlight-cta {
   width: 100%;
 }
 
+.nav-link {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--primary);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    width: 1.15rem;
+    box-shadow: 0 0 8px oklch(0.65 0.2 285 / 0.65);
+  }
+}
+
 /* Ampliação no hover — botões e links do portfólio (usa `scale` para não conflitar com `translate`) */
 @layer components {
   button:not(:disabled),
