@@ -24,9 +24,9 @@ export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 xl:px-12 pt-24 sm:pt-20">
       <div className="container mx-auto max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
-          <div className={`space-y-6 sm:space-y-8 lg:pr-8 xl:pr-12 ${mounted ? "animate-fade-in-up" : "opacity-0"}`}>
-            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 mb-6 sm:mb-8 text-center sm:text-left">
+        <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto] lg:gap-x-16 lg:gap-y-8 xl:gap-x-20">
+          <div className={`order-1 lg:col-start-1 lg:row-start-1 ${mounted ? "animate-fade-in-up" : "opacity-0"}`}>
+            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
               <button
                 type="button"
                 onClick={() => scrollToSection("about")}
@@ -63,12 +63,18 @@ export function Hero() {
                 </div>
               </div>
             </div>
+          </div>
 
-            <p className="text-sm leading-relaxed sm:text-base lg:text-lg xl:text-xl text-muted-foreground max-w-2xl w-full text-center sm:text-left text-pretty mx-auto sm:mx-0">
+            <motion.p
+              className="order-2 mx-auto flex h-full w-full max-w-2xl items-center rounded-xl border-2 border-border bg-card/80 p-5 text-center text-sm leading-relaxed text-pretty text-muted-foreground backdrop-blur-sm transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/20 sm:mx-0 sm:p-6 sm:text-left sm:text-base lg:col-start-1 lg:row-start-2 lg:max-w-none lg:p-8 lg:text-lg xl:text-xl"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
               {m.hero.bio}
-            </p>
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+            <div className="order-3 flex w-full flex-col items-center gap-8 lg:col-start-1 lg:row-start-3">
+            <div className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
               <Button
                 onClick={() => scrollToSection("projects")}
                 className="w-full sm:w-auto justify-center bg-primary text-primary-foreground hover:bg-accent"
@@ -101,7 +107,7 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="flex gap-6 pt-4 justify-center sm:justify-start">
+            <div className="flex justify-center gap-8">
               <a
                 href={siteConfig.github}
                 target="_blank"
@@ -128,11 +134,11 @@ export function Hero() {
                 <Mail className="h-6 w-6" />
               </a>
             </div>
-          </div>
+            </div>
 
-          <div className={`${mounted ? "animate-fade-in-up" : "opacity-0"} lg:delay-200 mt-8 lg:mt-0 w-full`}>
+          <div className={`${mounted ? "animate-fade-in-up" : "opacity-0"} order-4 mt-0 w-full lg:col-start-2 lg:row-start-2 lg:h-full lg:delay-200`}>
             <motion.div
-              className="bg-card/80 backdrop-blur-sm border-2 border-border rounded-xl p-3 sm:p-6 font-mono text-[10px] sm:text-xs md:text-sm overflow-x-auto hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
+              className="flex h-full flex-col justify-center bg-card/80 backdrop-blur-sm border-2 border-border rounded-xl p-3 sm:p-6 font-mono text-[10px] sm:text-xs md:text-sm overflow-x-auto hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

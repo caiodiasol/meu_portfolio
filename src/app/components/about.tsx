@@ -20,7 +20,11 @@ export function About() {
             {m.about.title} <span className="text-gradient">{m.about.titleHighlight}</span>
           </h2>
 
-          <div className="space-y-5 sm:space-y-6">
+          <motion.div
+            className="space-y-5 rounded-xl border-2 border-border bg-card/80 p-5 backdrop-blur-sm transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/20 sm:space-y-6 sm:p-6 lg:p-8"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <p className="text-sm leading-relaxed sm:text-base lg:text-lg text-muted-foreground text-justify sm:text-left">
               {m.about.p1}
             </p>
@@ -30,7 +34,7 @@ export function About() {
             <p className="text-sm leading-relaxed sm:text-base lg:text-lg text-muted-foreground text-justify sm:text-left">
               {m.about.p3}
             </p>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
