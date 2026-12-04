@@ -220,7 +220,7 @@ export function Header() {
                     data-active={isActive || undefined}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "nav-link rounded-full px-3 py-1.5 text-base text-muted-foreground transition-[color,background-color,scale] duration-300 hover:scale-105 hover:bg-primary/10 hover:text-primary",
+                      "rounded-full px-3 py-1.5 text-base text-muted-foreground transition-[color,background-color,scale] duration-300 hover:scale-105 hover:bg-primary/10 hover:text-primary",
                       isActive && "bg-primary/10 text-primary",
                     )}
                   >
