@@ -39,6 +39,7 @@ export const projectsBase = [
     featured: true,
     categories: ["fullstack"] as const,
     complexity: 55,
+    slug: "dieta-ai",
   },
   {
     image: "/twitter_clone.png",
@@ -48,6 +49,7 @@ export const projectsBase = [
     featured: true,
     categories: ["fullstack", "backend"] as const,
     complexity: 90,
+    slug: "twitter",
   },
   {
     image: "/efood_print.png",
@@ -56,6 +58,7 @@ export const projectsBase = [
     live: "https://efood-jet-omega.vercel.app/",
     featured: true,
     categories: ["frontend"] as const,
+    slug: "efood",
   },
   {
     image: "/eplay.jpg",

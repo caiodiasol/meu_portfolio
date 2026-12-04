@@ -163,6 +163,129 @@ export const caseStudies: CaseStudy[] = [
       },
     },
   },
+  {
+    slug: "dieta-ai",
+    image: "/dietaopenai.png",
+    github: "https://github.com/caiodiasol/gerador_dieta_openai_frontend",
+    live: "https://dietaai-rho.vercel.app/",
+    technologies: ["Next.js", "Node.js", "React", "OpenAI", "API Rest"],
+    content: {
+      pt: {
+        title: "Gerador de Dietas OpenAI",
+        summary:
+          "Gerador de planos alimentares personalizados com IA, com backend em Node.js integrado a um frontend em Next.js.",
+        challenge:
+          "Gerar um plano alimentar personalizado exige contexto e consistência. A proposta era transformar as informações do usuário em um plano organizado, sem depender de respostas genéricas e soltas do modelo.",
+        solution:
+          "Integrei um agente da OpenAI com uma base de conhecimento estruturada dentro do prompt, para orientar a geração dos planos. O backend em Node.js expõe a API que conecta o frontend em Next.js ao agente, entregando os resultados de forma dinâmica na interface.",
+        results: [
+          "Fluxo completo, do preenchimento das informações até o plano gerado pela IA.",
+          "Respostas guiadas por conhecimento estruturado no prompt, em vez de texto livre.",
+          "Aplicação publicada na Vercel, pronta para evoluir com novas regras e objetivos.",
+        ],
+      },
+      en: {
+        title: "OpenAI Diet Generator",
+        summary:
+          "AI-powered generator of personalized meal plans, with a Node.js backend integrated into a Next.js frontend.",
+        challenge:
+          "A personalized meal plan needs context and consistency. The goal was to turn the user's information into a well-organized plan, instead of relying on loose, generic model output.",
+        solution:
+          "I integrated an OpenAI agent with a structured knowledge base inside the prompt to guide plan generation. A Node.js backend exposes the API that connects the Next.js frontend to the agent, delivering results dynamically in the interface.",
+        results: [
+          "End-to-end flow, from providing information to the AI-generated plan.",
+          "Responses guided by structured knowledge in the prompt rather than free-form text.",
+          "Live on Vercel and ready to evolve with new rules and goals.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "twitter",
+    image: "/twitter_clone.png",
+    github: "https://github.com/caiodiasol/twitter",
+    live: "https://twitter-sage-two.vercel.app/",
+    technologies: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JWT",
+      "PostgreSQL",
+      "Docker",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudinary",
+      "GitHub Actions",
+    ],
+    content: {
+      pt: {
+        title: "Clone do Twitter",
+        summary:
+          "Rede social full stack com autenticação JWT, perfis, tweets, seguidores e feed personalizado. Projeto final do curso Fullstack Python da EBAC.",
+        challenge:
+          "Uma rede social exige autenticação, relações entre usuários e um feed que muda conforme quem você segue, tudo com uma API e uma interface organizadas o bastante para evoluir.",
+        solution:
+          "Backend em Django REST Framework com PostgreSQL e autenticação JWT, cobrindo perfis, tweets e seguidores. O frontend em React, TypeScript e Tailwind CSS consome a API e monta o feed personalizado. Mídias ficam na Cloudinary, o ambiente roda com Docker e o CI/CD é feito com GitHub Actions.",
+        results: [
+          "Fluxo completo de rede social: cadastro, autenticação, publicação e seguidores.",
+          "Backend containerizado com Docker e pipeline de CI/CD no GitHub Actions.",
+          "Deploy na Render e na Vercel, com mídia servida pela Cloudinary.",
+        ],
+      },
+      en: {
+        title: "Twitter Clone",
+        summary:
+          "Full stack social network with JWT authentication, profiles, tweets, followers, and a personalized feed. Final project of EBAC's Python Full Stack course.",
+        challenge:
+          "A social network requires authentication, relationships between users, and a feed that changes with who you follow—all with an API and interface organized enough to keep evolving.",
+        solution:
+          "Backend with Django REST Framework, PostgreSQL, and JWT authentication, covering profiles, tweets, and followers. The React, TypeScript, and Tailwind CSS frontend consumes the API and builds the personalized feed. Media is hosted on Cloudinary, the environment runs on Docker, and CI/CD runs on GitHub Actions.",
+        results: [
+          "Complete social network flow: sign-up, authentication, posting, and following.",
+          "Containerized backend with Docker and a CI/CD pipeline on GitHub Actions.",
+          "Deployed on Render and Vercel, with media served through Cloudinary.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "efood",
+    image: "/efood_print.png",
+    github: "https://github.com/caiodiasol/efood",
+    live: "https://efood-jet-omega.vercel.app/",
+    technologies: ["React", "TypeScript", "Redux Toolkit", "API Rest"],
+    content: {
+      pt: {
+        title: "Efood — Plataforma de Pedidos Online",
+        summary:
+          "Simulação de plataforma de pedidos com listagem de restaurantes, páginas individuais, carrinho e checkout com pagamento simulado.",
+        challenge:
+          "Simular uma plataforma de pedidos de ponta a ponta no front-end exige manter o carrinho consistente entre telas e um fluxo de finalização claro, conectado a uma API.",
+        solution:
+          "Construí a aplicação em React e TypeScript, usando Redux Toolkit para gerenciar o estado do carrinho e do fluxo de compra. As telas cobrem a listagem de restaurantes, as páginas individuais e o checkout com simulação de pagamento, consumindo os dados de uma API REST.",
+        results: [
+          "Fluxo de compra completo, do catálogo até a finalização com pagamento simulado.",
+          "Estado do carrinho organizado com Redux Toolkit entre listagem, carrinho e checkout.",
+          "Projeto final do módulo de Front-End do curso da EBAC, publicado na Vercel.",
+        ],
+      },
+      en: {
+        title: "Efood — Online Ordering Platform",
+        summary:
+          "Online ordering platform simulation with restaurant listings, individual pages, a shopping cart, and checkout with simulated payment.",
+        challenge:
+          "Simulating an end-to-end ordering platform on the front end means keeping the cart consistent across screens and offering a clear checkout flow, connected to an API.",
+        solution:
+          "I built the app with React and TypeScript, using Redux Toolkit to manage cart and purchase-flow state. The screens cover restaurant listings, individual pages, and checkout with simulated payment, consuming data from a REST API.",
+        results: [
+          "Complete purchase flow, from browsing the catalog to checkout with simulated payment.",
+          "Cart state organized with Redux Toolkit across listing, cart, and checkout.",
+          "Final project of the EBAC Front-End module, published on Vercel.",
+        ],
+      },
+    },
+  },
 ]
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
