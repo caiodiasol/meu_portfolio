@@ -4,7 +4,7 @@ import { motion, Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, MapPin, Phone, CheckCircle, Loader2, AlertCircle } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, Phone, CheckCircle, Loader2, AlertCircle } from "lucide-react"
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n/language-provider"
 import { siteConfig } from "@/lib/site"
@@ -84,10 +84,8 @@ export function Contact() {
           </motion.p>
 
           <motion.div
-            className="bg-card/80 backdrop-blur-sm border-2 border-border p-6 sm:p-10 rounded-2xl hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 overflow-hidden"
+            className="bg-card/80 backdrop-blur-sm border-2 border-border p-5 sm:p-10 rounded-2xl lg:hover:border-primary transition-all duration-300 lg:hover:shadow-lg lg:hover:shadow-primary/20"
             variants={itemVariants}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
           >
             {showSuccess && (
               <motion.div
@@ -128,57 +126,57 @@ export function Contact() {
             <div className="grid lg:grid-cols-2 gap-10 sm:gap-16">
               <motion.div className="space-y-8" variants={itemVariants}>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold mb-6 text-center lg:text-left">{m.contact.infoTitle}</h3>
-                  <div className="space-y-6">
-                    <motion.div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:text-left gap-4 group" variants={itemVariants}>
+                  <h3 className="text-lg sm:text-xl font-semibold mb-5 sm:mb-6 text-center lg:text-left">{m.contact.infoTitle}</h3>
+                  <div className="space-y-3 sm:space-y-4">
+                    <motion.div variants={itemVariants}>
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20"
                         title={m.contact.emailTitle}
+                        className="group flex w-full items-center gap-4 rounded-xl border border-primary/20 bg-muted/20 p-4 transition-colors duration-300 hover:border-primary/60 hover:bg-primary/5 active:border-primary/60 active:bg-primary/10 focus-visible:outline-none focus-visible:border-primary focus-visible:bg-primary/5"
                       >
-                        <Mail className="h-5 w-5 text-primary" />
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                          <Mail className="h-5 w-5 text-primary" aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1 text-left">
+                          <span className="block text-sm sm:text-base font-medium">{m.contact.email}</span>
+                          <span className="block break-all text-sm text-muted-foreground group-hover:text-primary transition-colors">
+                            {siteConfig.email}
+                          </span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
                       </a>
-                      <div className="min-w-0">
-                        <p className="font-medium text-sm sm:text-base mb-0.5">{m.contact.email}</p>
-                        <a
-                          href={`mailto:${siteConfig.email}`}
-                          className="text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors break-all"
-                        >
-                          {siteConfig.email}
-                        </a>
-                      </div>
                     </motion.div>
 
-                    <motion.div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:text-left gap-4 group" variants={itemVariants}>
+                    <motion.div variants={itemVariants}>
                       <a
                         href={siteConfig.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20"
                         title={m.contact.whatsappTitle}
+                        className="group flex w-full items-center gap-4 rounded-xl border border-primary/20 bg-muted/20 p-4 transition-colors duration-300 hover:border-primary/60 hover:bg-primary/5 active:border-primary/60 active:bg-primary/10 focus-visible:outline-none focus-visible:border-primary focus-visible:bg-primary/5"
                       >
-                        <Phone className="h-6 w-6 text-primary" />
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                          <Phone className="h-5 w-5 text-primary" aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1 text-left">
+                          <span className="block text-sm sm:text-base font-medium">{m.contact.whatsapp}</span>
+                          <span className="block text-sm text-muted-foreground group-hover:text-primary transition-colors">
+                            {siteConfig.phoneDisplay}
+                          </span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
                       </a>
-                      <div>
-                        <p className="font-medium text-sm sm:text-base mb-0.5">{m.contact.whatsapp}</p>
-                        <a
-                          href={siteConfig.whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {siteConfig.phoneDisplay}
-                        </a>
-                      </div>
                     </motion.div>
 
-                    <motion.div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:text-left gap-4 group" variants={itemVariants}>
-                      <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
-                        <MapPin className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-medium text-sm sm:text-base mb-0.5">{m.contact.location}</p>
-                        <p className="text-xs sm:text-sm text-muted-foreground">{m.contact.locationValue}</p>
+                    <motion.div variants={itemVariants}>
+                      <div className="flex w-full items-center gap-4 rounded-xl border border-primary/20 bg-muted/20 p-4">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                          <MapPin className="h-5 w-5 text-primary" aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1 text-left">
+                          <span className="block text-sm sm:text-base font-medium">{m.contact.location}</span>
+                          <span className="block text-sm text-muted-foreground">{m.contact.locationValue}</span>
+                        </span>
                       </div>
                     </motion.div>
                   </div>
@@ -197,7 +195,7 @@ export function Contact() {
                   <input type="hidden" name="_template" value="table" />
                   <input type="text" name="_honey" style={{ display: "none" }} />
 
-                  <motion.div variants={itemVariants} className="space-y-1.5">
+                  <motion.div variants={itemVariants} className="flex flex-col gap-3">
                     <label htmlFor="contact-name" className="text-sm font-medium text-foreground">
                       {m.contact.nameLabel}
                     </label>
@@ -214,7 +212,7 @@ export function Contact() {
                     />
                   </motion.div>
 
-                  <motion.div variants={itemVariants} className="space-y-1.5">
+                  <motion.div variants={itemVariants} className="flex flex-col gap-3">
                     <label htmlFor="contact-email" className="text-sm font-medium text-foreground">
                       {m.contact.emailLabel}
                     </label>
@@ -230,7 +228,7 @@ export function Contact() {
                     />
                   </motion.div>
 
-                  <motion.div variants={itemVariants} className="space-y-1.5">
+                  <motion.div variants={itemVariants} className="flex flex-col gap-3">
                     <label htmlFor="contact-phone" className="text-sm font-medium text-foreground">
                       {m.contact.phoneLabel}
                     </label>
@@ -245,7 +243,7 @@ export function Contact() {
                     />
                   </motion.div>
 
-                  <motion.div variants={itemVariants} className="space-y-1.5">
+                  <motion.div variants={itemVariants} className="flex flex-col gap-3">
                     <label htmlFor="contact-message" className="text-sm font-medium text-foreground">
                       {m.contact.messageLabel}
                     </label>
